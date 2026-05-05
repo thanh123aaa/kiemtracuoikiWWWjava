@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách xe</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1>Quản lý xe ô tô</h1>
+
+<form method="get" action="/cars">
+    <input type="text" name="keyword"
+           placeholder="Tìm tên xe"
+           th:value="${keyword}">
+
+    <select name="maHang">
+        <option value="">-- Hãng xe --</option>
+        <option th:each="h : ${hangs}"
+                th:value="${h.maHang}"
+                th:text="${h.tenHang}"
+                th:selected="${h.maHang == maHang}">
+        </option>
+    </select>
+
+    <button>Tìm</button>
+</form>
+
+<br>
+<a href="/cars/add">+ Thêm xe</a>
+
+<table>
+    <tr>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Hãng</th>
+        <th>Ảnh</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="c : ${cars}">
+        <td th:text="${c.maXe}"></td>
+        <td th:text="${c.tenXe}"></td>
+        <td th:text="${c.giaBan}"></td>
+        <td th:text="${c.hangXe.tenHang}"></td>
+
+        <td>
+            <img th:src="@{'/images/' + ${c.hinhAnh}}"
+                 width="100">
+        </td>
+
+        <td>
+            <a th:href="@{/cars/{id}(id=${c.maXe})}">Xem</a>
+            <a th:href="@{/cars/edit/{id}(id=${c.maXe})}">Sửa</a>
+            <a th:href="@{/cars/delete/{id}(id=${c.maXe})}"
+               onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

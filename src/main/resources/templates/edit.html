@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Sửa xe</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1>Cập nhật xe</h1>
+
+<form action="/cars/save" method="post" th:object="${car}">
+
+  <input type="hidden" th:field="*{maXe}">
+
+  <p>
+    <label>Tên xe</label><br>
+    <input type="text" th:field="*{tenXe}">
+  </p>
+
+  <p>
+    <label>Giá</label><br>
+    <input type="number" th:field="*{giaBan}">
+  </p>
+
+  <p>
+    <label>Dung tích</label><br>
+    <input type="number" step="0.1" th:field="*{dungTich}">
+  </p>
+
+  <p>
+    <label>Hình ảnh</label><br>
+    <input type="text" th:field="*{hinhAnh}">
+  </p>
+
+  <p>
+    <label>Hãng xe</label><br>
+    <select th:field="*{hangXe.maHang}">
+      <option th:each="h : ${hangs}"
+              th:value="${h.maHang}"
+              th:text="${h.tenHang}">
+      </option>
+    </select>
+  </p>
+
+  <button type="submit">Cập nhật</button>
+</form>
+
+<a href="/cars">← Quay lại</a>
+
+</body>
+</html>

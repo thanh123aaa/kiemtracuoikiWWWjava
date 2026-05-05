@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chi tiết xe</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1>Chi tiết xe</h1>
+
+<p><b>Mã:</b> <span th:text="${car.maXe}"></span></p>
+<p><b>Tên:</b> <span th:text="${car.tenXe}"></span></p>
+<p><b>Giá:</b> <span th:text="${car.giaBan}"></span></p>
+<p><b>Dung tích:</b> <span th:text="${car.dungTich}"></span></p>
+<p><b>Hãng:</b> <span th:text="${car.hangXe.tenHang}"></span></p>
+
+<img th:src="@{'/images/' + ${car.hinhAnh}}" width="250"/>
+
+<br><br>
+<a href="/cars">← Quay lại</a>
+
+</body>
+</html>
